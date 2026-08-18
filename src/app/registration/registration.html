@@ -1,0 +1,69 @@
+<div class="registration-container">
+  <h2>Create an Account</h2>
+
+  <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+
+    <!-- Username -->
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input id="username" type="text" formControlName="username" placeholder="Enter username" />
+
+      @if (submitted || f['username'].touched) {
+        @if (f['username'].errors?.['required']) {
+          <div class="error">Username is required</div>
+        }
+        @if (f['username'].errors?.['minlength']) {
+          <div class="error">Username must be at least 3 characters</div>
+        }
+      }
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" placeholder="Enter email" />
+
+      @if (submitted || f['email'].touched) {
+        @if (f['email'].errors?.['required']) {
+          <div class="error">Email is required</div>
+        }
+        @if (f['email'].errors?.['email']) {
+          <div class="error">Please enter a valid email</div>
+        }
+      }
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" placeholder="Enter password" />
+
+      @if (submitted || f['password'].touched) {
+        @if (f['password'].errors?.['required']) {
+          <div class="error">Password is required</div>
+        }
+        @if (f['password'].errors?.['minlength']) {
+          <div class="error">Password must be at least 6 characters</div>
+        }
+      }
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="form-group">
+      <label for="confirmPassword">Confirm Password</label>
+      <input id="confirmPassword" type="password" formControlName="confirmPassword" placeholder="Confirm password" />
+
+      @if (submitted || f['confirmPassword'].touched) {
+        @if (f['confirmPassword'].errors?.['required']) {
+          <div class="error">Please confirm your password</div>
+        }
+      }
+
+      @if (registrationForm.errors?.['passwordMismatch'] && (submitted || f['confirmPassword'].touched)) {
+        <div class="error">Passwords do not match</div>
+      }
+    </div>
+
+    <button type="submit">Register</button>
+  </form>
+</div>
